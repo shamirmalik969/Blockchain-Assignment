@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>StudentNotebook dApp — Sepolia</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/ethers@6.13.2/dist/ethers.umd.min.js"></script>
+</head>
+<body>
+  <div class="container">
+    <div class="card">
+      <h1>StudentNotebook dApp</h1>
+      <p>Connect MetaMask (Sepolia), set a nickname & note, and read them back on-chain.</p>
+      <div class="row">
+        <div>
+          <button id="btnConnect">🔌 Connect MetaMask</button>
+          <p class="small">Status: <span id="status">Not connected</span></p>
+          <p class="small">Active Account: <span id="account">—</span></p>
+          <p class="small">Network: <span id="network">—</span></p>
+        </div>
+        <div>
+          <label>Contract Address (paste after deploy)</label>
+          <input id="contractAddress" placeholder="0x... (Sepolia)" />
+          <p class="small">Notes on chain: <span id="noteCount">0</span></p>
+        </div>
+      </div>
+      <hr/>
+      <div class="row">
+        <div>
+          <h2>Set Nickname</h2>
+          <label>Your nickname</label>
+          <input id="nicknameInput" maxlength="64" placeholder="e.g., Shamir" />
+          <button id="btnSetNick">Save Nickname</button>
+          <p class="small">Last tx: <span id="nickTx">—</span></p>
+        </div>
+        <div>
+          <h2>Set Note</h2>
+          <label>Your note</label>
+          <textarea id="noteInput" rows="4" placeholder="Write a short note..."></textarea>
+          <button id="btnSetNote">Save Note</button>
+          <p class="small">Last tx: <span id="noteTx">—</span></p>
+        </div>
+      </div>
+      <hr/>
+      <div class="row">
+        <div>
+          <h2>Read (You)</h2>
+          <button id="btnReadMine">Get My Note</button>
+          <p class="small">My note: <span id="myNote">—</span></p>
+        </div>
+        <div>
+          <h2>Read (Any Address)</h2>
+          <label>Address</label>
+          <input id="lookupAddr" placeholder="0x..." />
+          <button id="btnLookup">Lookup</button>
+          <p class="small">Nickname: <span id="theirNick">—</span></p>
+          <p class="small">Note: <span id="theirNote">—</span></p>
+        </div>
+      </div>
+      <hr/>
+      <p class="footer">Tip: Make sure MetaMask is on Sepolia. After you deploy in Remix, paste the contract address above.</p>
+      <button id="btnRefresh">Refresh Stats</button>
+      <span id="refreshMsg" class="small"></span>
+    </div>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
